@@ -1,0 +1,33 @@
+# Full configuration: 200 replicates, K up to 10^6.
+run_name: default
+base_seed: 20261207
+sizes: [651, 10000, 42441, 100000, 1000000]
+replicates: {651: 200, 10000: 200, 42441: 200, 100000: 200, 1000000: 200}
+reference_draw_size: 10000000
+default_n_bins: 150
+n_bins_grid: [25, 50, 100, 150, 200, 300, 500]
+# Coefficient grid of the fence sweep. a is the library lower_coeff and b its
+# upper_coeff. The pair (a, b) = (4, 3) is skewness_adaptive.
+coeff_a: [2, 3, 4, 5, 6]
+coeff_b: [2, 3, 4]
+figure_K: 42441
+# Unimodal shapes on which the two peak criterion also runs. They measure
+# its false positive rate.
+peak_controls: [normal, logn_low]
+timing:
+  shapes: [normal, logn_high, ratio_blowup]
+  replicates: 10
+n_jobs: 30
+shapes:
+  normal: {kind: normal, mean: 1000.0, sd: 100.0}
+  logn_low: {kind: lognormal, median: 1000.0, log_sd: 0.25}
+  logn_mid: {kind: lognormal, median: 1000.0, log_sd: 0.5}
+  logn_high: {kind: lognormal, median: 1000.0, log_sd: 1.0}
+  # c sits 6.5 log-sd above the median: far above the 99.99th percentile, so
+  # a negative value has probability about 4e-11 per pixel.
+  left_mid: {kind: mirrored_lognormal, median: 1000.0, log_sd: 0.5, c_z: 6.5}
+  left_high: {kind: mirrored_lognormal, median: 1000.0, log_sd: 1.0, c_z: 6.5}
+  bimodal: {kind: lognormal_mixture, medians: [2500.0, 6000.0], log_sd: 0.2, weights: [0.6, 0.4]}
+  low_counts: {kind: poisson, mean: 2.5}
+  ratio_blowup: {kind: ratio, form: plain, median: 1000.0, log_sd: 0.5, rho: 0.9, blowup_fraction: 0.005}
+  ratio_bounded: {kind: ratio, form: bounded, median: 1000.0, log_sd: 0.5, rho: 0.9, blowup_fraction: 0.0}

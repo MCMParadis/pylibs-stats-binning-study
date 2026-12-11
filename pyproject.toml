@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pylibs-stats-binning-study"
+version = "0.1.0"
+description = "Synthetic signals to measure how the binning choices of pylibs-stats affect distributions and metrics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Marie-Chloé Michaud Paradis" }]
+dependencies = [
+    "pylibs-stats @ git+https://github.com/MCMParadis/pylibs-stats@v1.2.0",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2.0", "ruff>=0.17.6"]
+
+[project.scripts]
+binning-study = "binning_study.cli:main"
+
+[project.urls]
+Repository = "https://github.com/MCMParadis/pylibs-stats-binning-study"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/binning_study"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: long run of the quick config, opt in with -m slow"]
+addopts = "-m 'not slow'"
