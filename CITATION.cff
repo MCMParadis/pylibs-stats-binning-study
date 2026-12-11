@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "pylibs-stats-binning-study"
+abstract: "Synthetic signals of known distribution to test the binning choices of pylibs-stats: the bin range method, the coefficients of the skewness-adaptive fence and the number of bins."
+type: software
+authors:
+  - family-names: "Michaud Paradis"
+    given-names: "Marie-Chloé"
+    orcid: "https://orcid.org/0009-0002-6138-9024"
+    affiliation: "Université de Montréal"
+license: "BSD-3-Clause"
+version: "1.0.0"
+date-released: "2026-12-11"
+repository-code: "https://github.com/MCMParadis/pylibs-stats-binning-study"
+keywords:
+  - pylibs-stats
+  - LIBS
+  - hyperspectral imaging
+  - histogram
+  - binning
+  - robust statistics
+references:
+  - type: software
+    title: "pylibs-stats"
+    version: "1.2.0"
+    repository-code: "https://github.com/MCMParadis/pylibs-stats"
